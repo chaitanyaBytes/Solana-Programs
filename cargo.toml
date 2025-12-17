@@ -1,3 +1,9 @@
 [workspace]
-members = ["basics/hello-solana/anchor/programs/*"]
+members = [
+    "basics/hello-solana/anchor/programs/*",
+    "basics/hello-solana/native/program",
+]
 resolver = "2"
+
+[workspace.dependencies]
+solana-program = "2.0"
