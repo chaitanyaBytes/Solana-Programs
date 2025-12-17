@@ -1,0 +1,3 @@
+[workspace]
+members = ["basics/hello-solana/anchor/programs/*"]
+resolver = "2"
