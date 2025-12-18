@@ -3,6 +3,7 @@ members = [
     "basics/hello-solana/anchor/programs/*",
     "basics/hello-solana/native/program",
     "basics/hello-solana/pinocchio/program",
+    "basics/counter/anchor/programs/*",
 ]
 resolver = "2"
 
