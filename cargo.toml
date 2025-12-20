@@ -6,6 +6,7 @@ members = [
     "basics/counter/anchor/programs/*",
     "basics/counter/native/program",
     "basics/counter/pinocchio/program",
+    "basics/favourites/anchor/programs/*",
 ]
 resolver = "2"
 
