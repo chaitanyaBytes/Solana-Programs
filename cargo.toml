@@ -4,6 +4,8 @@ members = [
     "basics/hello-solana/native/program",
     "basics/hello-solana/pinocchio/program",
     "basics/counter/anchor/programs/*",
+    "basics/counter/native/program",
+    "basics/counter/pinocchio/program",
 ]
 resolver = "2"
 
@@ -13,3 +15,5 @@ pinocchio = "0.9.2"
 pinocchio-log = "0.5.1"
 pinocchio-system = "0.4.0"
 pinocchio-pubkey = "0.3.0"
+borsh = "1.6.0"
+borsh-derive = "1.6.0"

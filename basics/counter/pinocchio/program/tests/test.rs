@@ -1,6 +1,6 @@
 use std::{str::FromStr, vec};
 
-use counter_program_pinocchio::{CounterAccount, CounterInstruction};
+use counter_program_pinocchio::CounterInstruction;
 use litesvm::LiteSVM;
 use solana_sdk::{
     message::{AccountMeta, Instruction, Message},
@@ -8,7 +8,7 @@ use solana_sdk::{
     pubkey::Pubkey,
     signature::Keypair,
     signer::Signer,
-    transaction::{self, Transaction},
+    transaction::Transaction,
 };
 
 #[test]

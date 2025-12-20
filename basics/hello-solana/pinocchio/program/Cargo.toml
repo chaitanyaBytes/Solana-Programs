@@ -1,5 +1,5 @@
 [package]
-name = "program"
+name = "hello-solana-pinocchio"
 version = "0.1.0"
 edition = "2021"
 
