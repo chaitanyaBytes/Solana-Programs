@@ -6,10 +6,8 @@ use solana_sdk::{
     message::{AccountMeta, Instruction},
     native_token::LAMPORTS_PER_SOL,
     pubkey::Pubkey,
-    rent::Rent,
     signature::Keypair,
     signer::Signer,
-    sysvar::Sysvar,
     transaction::Transaction,
 };
 use solana_system_interface::program;
