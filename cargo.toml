@@ -11,6 +11,7 @@ members = [
     "basics/favourites/pinocchio/program",
     "basics/close-account/anchor/programs/*",
     "basics/close-account/native/program",
+    "basics/close-account/pinocchio/program",
 ]
 resolver = "2"
 
