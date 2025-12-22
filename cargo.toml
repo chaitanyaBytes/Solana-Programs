@@ -12,6 +12,7 @@ members = [
     "basics/close-account/anchor/programs/*",
     "basics/close-account/native/program",
     "basics/close-account/pinocchio/program",
+    "basics/cross-program-invocation/anchor/programs/*",
 ]
 resolver = "2"
 
