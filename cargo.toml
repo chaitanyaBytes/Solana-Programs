@@ -16,6 +16,7 @@ members = [
     "basics/cross-program-invocation/native/programs/hand-native",
     "basics/cross-program-invocation/native/programs/lever-native",
     "basics/realloc/anchor/programs/*",
+    "basics/realloc/native/prorgam",
 ]
 resolver = "2"
 
