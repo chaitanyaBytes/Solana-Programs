@@ -1,0 +1,104 @@
+use borsh::{BorshDeserialize, BorshSerialize};
+use mpl_token_metadata::{instructions::CreateMetadataAccountV3CpiBuilder, types::DataV2};
+use solana_program::{
+    account_info::{next_account_info, AccountInfo},
+    entrypoint::ProgramResult,
+    msg,
+    program::invoke,
+    program_pack::Pack,
+    rent::Rent,
+    system_instruction::create_account,
+    sysvar::Sysvar,
+};
+use spl_token::{instruction::initialize_mint, state::Mint};
+
+#[derive(Debug, BorshDeserialize, BorshSerialize)]
+pub struct CreateTokenArgs {
+    pub token_name: String,
+    pub token_symbol: String,
+    pub token_uri: String,
+}
+
+pub fn create_token(accounts: &[AccountInfo], args: CreateTokenArgs) -> ProgramResult {
+    let accounts_iter = &mut accounts.iter();
+
+    let payer = next_account_info(accounts_iter)?;
+    let mint_account = next_account_info(accounts_iter)?;
+    let mint_authority = next_account_info(accounts_iter)?;
+    let metadata_account = next_account_info(accounts_iter)?;
+    let token_metadata_program = next_account_info(accounts_iter)?;
+    let token_program = next_account_info(accounts_iter)?;
+    let rent = next_account_info(accounts_iter)?;
+    let system_program = next_account_info(accounts_iter)?;
+
+    // first create the account for the mint
+    msg!("Creating mint account...");
+    msg!("Mint: {}", mint_account.key);
+    let space = Mint::LEN;
+    let min_lamports = Rent::get()?.minimum_balance(space);
+
+    invoke(
+        &create_account(
+            payer.key,
+            mint_account.key,
+            min_lamports,
+            space as u64,
+            token_program.key,
+        ),
+        &[
+            mint_account.clone(),
+            payer.clone(),
+            system_program.clone(),
+            token_program.clone(),
+        ],
+    )?;
+
+    // Now initialize that account as a Mint (standard Mint)
+    //
+    msg!("Initializing mint account...");
+    msg!("Mint: {}", mint_account.key);
+
+    invoke(
+        &initialize_mint(
+            token_program.key,
+            mint_account.key,
+            mint_authority.key,
+            Some(mint_authority.key),
+            0,
+        )?,
+        &[
+            mint_account.clone(),
+            mint_authority.clone(),
+            token_program.clone(),
+            rent.clone(),
+        ],
+    )?;
+
+    // Now create the account for that Mint's metadata
+    msg!("Creating metadata account...");
+    msg!("Metadata account address: {}", metadata_account.key);
+
+    let metadata_data = DataV2 {
+        name: args.token_name,
+        symbol: args.token_symbol,
+        uri: args.token_uri,
+        seller_fee_basis_points: 0,
+        creators: None,
+        collection: None,
+        uses: None,
+    };
+
+    CreateMetadataAccountV3CpiBuilder::new(token_metadata_program)
+        .metadata(metadata_account)
+        .mint(mint_account)
+        .mint_authority(mint_authority)
+        .payer(payer)
+        .update_authority(mint_authority, true)
+        .system_program(system_program)
+        .rent(Some(rent))
+        .data(metadata_data)
+        .is_mutable(false)
+        .invoke()?;
+
+    Ok(())
+}
