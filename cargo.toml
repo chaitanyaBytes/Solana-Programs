@@ -19,6 +19,7 @@ members = [
     "basics/realloc/native/prorgam",
     "tokens/create-token/anchor/programs/*",
     "tokens/create-token/native/program",
+    "tokens/nft-minter/anchor/programs/*",
 ]
 resolver = "2"
 
