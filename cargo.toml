@@ -22,6 +22,7 @@ members = [
     "tokens/nft-minter/anchor/programs/*",
     "tokens/nft-minter/native/program",
     "tokens/transfer-tokens/anchor/programs/*",
+    "tokens/transfer-tokens/native/program",
 ]
 resolver = "2"
 
