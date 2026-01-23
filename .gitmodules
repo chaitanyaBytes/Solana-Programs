@@ -1,3 +1,15 @@
 [submodule "vault-program-native"]
 	path = vault-program-native
 	url = https://github.com/chaitanyaBytes/vault-program-native.git
+[submodule "vault-pinocchio"]
+	path = vault-pinocchio
+	url = https://github.com/chaitanyaBytes/vault-pinocchio.git
+[submodule "quantum-vault-pinocchio"]
+	path = quantum-vault-pinocchio
+	url = https://github.com/chaitanyaBytes/quantum-vault-pinocchio.git
+[submodule "flash-loan-pinocchio"]
+	path = flash-loan-pinocchio
+	url = https://github.com/chaitanyaBytes/flash-loan-pinocchio.git
+[submodule "Secp256r1-vault-pinocchio"]
+	path = Secp256r1-vault-pinocchio
+	url = https://github.com/chaitanyaBytes/Secp256r1-vault-pinocchio.git
