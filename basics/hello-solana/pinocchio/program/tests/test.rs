@@ -18,7 +18,7 @@ pub fn test_hello_solana() {
     svm.airdrop(&payer.pubkey(), 1_000_000_000).unwrap();
 
     let program_id = Pubkey::from_str(PROGRAM_ID).unwrap();
-    let program_bytes = include_bytes!("../../../../../target/deploy/program.so");
+    let program_bytes = include_bytes!("../../../../../target/deploy/hello_solana_pinocchio.so");
     svm.add_program(&program_id, program_bytes)
         .expect("Error in loading program");
 
