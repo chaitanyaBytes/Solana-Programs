@@ -1,0 +1,3 @@
+[submodule "vault-program-native"]
+	path = vault-program-native
+	url = https://github.com/chaitanyaBytes/vault-program-native.git
